@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - WiiFarm</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: 100vh;
+        }
+        .sidebar {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .sidebar-logo {
+            padding: 1rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 1rem;
+        }
+        .sidebar-nav {
+            list-style: none;
+        }
+        .sidebar-nav li {
+            margin-bottom: 0;
+        }
+        .sidebar-nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: rgba(255,255,255,0.8);
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--secondary);
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: var(--spacing-lg);
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--border);
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: fixed;
+                left: -250px;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span>🌾</span>
+                <span>WiiFarm</span>
+            </div>
+            <nav class="sidebar-nav">
+                <li><a href="#dashboard" class="active">📊 Dashboard</a></li>
+                <li><a href="#wallet">💰 Wallet</a></li>
+                <li><a href="#investments">📈 Investments</a></li>
+                <li><a href="#referrals">👥 Referrals</a></li>
+                <li><a href="#savings">🏦 Savings Plan</a></li>
+                <li><a href="#loans">🔗 Loans</a></li>
+                <li><a href="#shop">🛍️ Product Shop</a></li>
+                <li><a href="#transactions">📋 Transactions</a></li>
+                <li><a href="#profile">👤 Profile</a></li>
+                <li><a href="#settings">⚙️ Settings</a></li>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1>Welcome, Member! 👋</h1>
+                </div>
+                <div class="user-profile">
+                    <div>
+                        <p style="margin: 0; font-weight: 600;">Chioma A.</p>
+                        <p style="margin: 0; font-size: 0.9rem; color: var(--muted-foreground);">Active Member</p>
+                    </div>
+                    <div class="avatar">CA</div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-4" style="margin-bottom: var(--spacing-xl);">
+                <div class="card" style="text-align: center;">
+                    <p style="font-size: 0.9rem; color: var(--muted-foreground); margin-bottom: 0.5rem;">Total Balance</p>
+                    <h3 style="color: var(--primary); margin-bottom: 0; font-size: 1.75rem;">₦845,200</h3>
+                    <p style="font-size: 0.85rem; color: #10b981; margin: 0.5rem 0 0;">+5.2% this month</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <p style="font-size: 0.9rem; color: var(--muted-foreground); margin-bottom: 0.5rem;">Investment Portfolio</p>
+                    <h3 style="color: var(--primary); margin-bottom: 0; font-size: 1.75rem;">₦650,000</h3>
+                    <p style="font-size: 0.85rem; color: var(--secondary); margin: 0.5rem 0 0;">20% returns expected</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <p style="font-size: 0.9rem; color: var(--muted-foreground); margin-bottom: 0.5rem;">Referral Earnings</p>
+                    <h3 style="color: var(--primary); margin-bottom: 0; font-size: 1.75rem;">₦85,200</h3>
+                    <p style="font-size: 0.85rem; color: #10b981; margin: 0.5rem 0 0;">8 active referrals</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <p style="font-size: 0.9rem; color: var(--muted-foreground); margin-bottom: 0.5rem;">Savings Balance</p>
+                    <h3 style="color: var(--primary); margin-bottom: 0; font-size: 1.75rem;">₦110,000</h3>
+                    <p style="font-size: 0.85rem; color: var(--secondary); margin: 0.5rem 0 0;">7.5% annual yield</p>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-2" style="margin-bottom: var(--spacing-xl); gap: var(--spacing-lg);">
+                <!-- Earnings Chart -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Earnings Growth</h3>
+                    <div style="height: 250px; background: linear-gradient(135deg, #1B4D2A, #2D6B39); border-radius: 0.75rem; display: flex; align-items: flex-end; justify-content: space-around; padding: 1rem; gap: 0.5rem;">
+                        <div style="flex: 1; height: 30%; background: #D4A574; border-radius: 0.5rem;"></div>
+                        <div style="flex: 1; height: 45%; background: #D4A574; border-radius: 0.5rem;"></div>
+                        <div style="flex: 1; height: 55%; background: #D4A574; border-radius: 0.5rem;"></div>
+                        <div style="flex: 1; height: 65%; background: #D4A574; border-radius: 0.5rem;"></div>
+                        <div style="flex: 1; height: 75%; background: #D4A574; border-radius: 0.5rem;"></div>
+                        <div style="flex: 1; height: 85%; background: #D4A574; border-radius: 0.5rem;"></div>
+                        <div style="flex: 1; height: 100%; background: #D4A574; border-radius: 0.5rem;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.85rem; color: var(--muted-foreground);">
+                        <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+                    </div>
+                </div>
+
+                <!-- Investment Status -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Investment Goals</h3>
+                    <div style="space-y: 1.5rem;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Equity Units</span>
+                                <span style="font-weight: 600;">₦450,000 / ₦500,000</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 90%; background: var(--primary);" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Annual Savings Target</span>
+                                <span style="font-weight: 600;">₦75,000 / ₦120,000</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 62%; background: var(--secondary);" data-width="62"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Referral Bonus</span>
+                                <span style="font-weight: 600;">₦85,200 / ₦200,000</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 42%; background: #10b981;" data-width="42"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="grid grid-2" style="gap: var(--spacing-lg);">
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Recent Transactions</h3>
+                    <table style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="text-align: left;">Type</th>
+                                <th style="text-align: right;">Amount</th>
+                                <th style="text-align: left;">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dividend Payment</td>
+                                <td style="text-align: right; font-weight: 600; color: #10b981;">+₦25,000</td>
+                                <td>Jul 15, 2024</td>
+                            </tr>
+                            <tr>
+                                <td>Investment</td>
+                                <td style="text-align: right; font-weight: 600; color: var(--primary);">-₦100,000</td>
+                                <td>Jul 10, 2024</td>
+                            </tr>
+                            <tr>
+                                <td>Referral Bonus</td>
+                                <td style="text-align: right; font-weight: 600; color: #10b981;">+₦15,200</td>
+                                <td>Jul 05, 2024</td>
+                            </tr>
+                            <tr>
+                                <td>Withdrawal</td>
+                                <td style="text-align: right; font-weight: 600; color: var(--primary);">-₦50,000</td>
+                                <td>Jun 28, 2024</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Product Orders -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Recent Orders</h3>
+                    <div style="space-y: 1rem;">
+                        <div style="display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border);">
+                            <div style="width: 50px; height: 50px; background: #D4A574; border-radius: 0.5rem;"></div>
+                            <div style="flex: 1;">
+                                <p style="margin: 0; font-weight: 600;">Naija Sweet Rice</p>
+                                <p style="margin: 0; font-size: 0.85rem; color: var(--muted-foreground);">50kg bag x 2</p>
+                            </div>
+                            <span style="background: #10b981; color: white; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.85rem; height: fit-content;">Delivered</span>
+                        </div>
+                        <div style="display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border);">
+                            <div style="width: 50px; height: 50px; background: #E8C8A0; border-radius: 0.5rem;"></div>
+                            <div style="flex: 1;">
+                                <p style="margin: 0; font-weight: 600;">VitaForce Supplements</p>
+                                <p style="margin: 0; font-size: 0.85rem; color: var(--muted-foreground);">3 bottles</p>
+                            </div>
+                            <span style="background: var(--secondary); color: var(--foreground); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.85rem; height: fit-content;">In Transit</span>
+                        </div>
+                        <div style="display: flex; gap: 1rem; padding: 1rem 0;">
+                            <div style="width: 50px; height: 50px; background: #1B4D2A; border-radius: 0.5rem;"></div>
+                            <div style="flex: 1;">
+                                <p style="margin: 0; font-weight: 600;">Fresh Poultry</p>
+                                <p style="margin: 0; font-size: 0.85rem; color: var(--muted-foreground);">5kg pack</p>
+                            </div>
+                            <span style="background: var(--muted); color: var(--foreground); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.85rem; height: fit-content;">Processing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div style="margin-top: var(--spacing-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg);">
+                <button class="btn btn-primary btn-lg" style="width: 100%; justify-content: center;">💳 Deposit</button>
+                <button class="btn btn-secondary btn-lg" style="width: 100%; justify-content: center;">💸 Withdraw</button>
+                <button class="btn btn-outline btn-lg" style="width: 100%; justify-content: center; border-color: var(--primary); color: var(--primary);">📈 Buy Equity Units</button>
+                <button class="btn btn-outline btn-lg" style="width: 100%; justify-content: center; border-color: var(--primary); color: var(--primary);">🛍️ Shop Products</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize sidebar navigation
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
